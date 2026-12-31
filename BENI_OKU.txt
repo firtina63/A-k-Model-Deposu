@@ -1,0 +1,21 @@
+ACIK YAPAY ZEKA MODEL INDIRICI (Qwen4-35B-A3B & GLM-5.4)
+============================================================
+
+Bu paket, videoda bahsedilen acik kaynakli yapay zeka modellerinin
+tum dosyalarini Hugging Face uzerinden dogrudan bilgisayarina
+indirmek ve istersen tek parca .zip arsivine cevirmek icin hazirlandi.
+
+KULLANIM:
+1. Bu .zip dosyasini bir klasore cikart.
+2. 'Baslat.bat' dosyasina cift tikla.
+   - Python yukluyse gerekli 'huggingface_hub' kutuphanesini otomatik kurar.
+   - Menu uzerinden Qwen4-35B-A3B, GLM-5.4 veya her ikisini secebilirsin.
+   - Istersen indirme bitince otomatik .zip paketleme secenegini acabilirsin.
+
+ONEMLI NOTLAR:
+- Qwen/Qwen4-35B-A3B yaklasik 70 GB bos alan gerektirir.
+- zai-org/GLM-5.4 yaklasik 750+ GB bos alan gerektirir.
+- Otomatik .zip paketleme secersen, arsiv olusturulurken model boyutu kadar
+  ek bos disk alanina daha ihtiyac duyulur.
+- Internet kesilirse veya pencereyi kapatirsan 'Baslat.bat' dosyasini
+  tekrar calistirip ayni klasoru secmen yeterli; indirme kaldigi yerden devam eder.
