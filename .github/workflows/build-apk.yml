@@ -14,7 +14,9 @@ jobs:
       - name: ZIP dosyasini ac
         run: |
           for f in *.zip; do
-            unzip -o "$f" -x ".github/*"
+            if [ -f "$f" ]; then
+              unzip -o "$f" -x ".github/*"
+            fi
           done
 
       - name: JDK 17 kur
@@ -31,7 +33,22 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Sabit Imza (Keystore) Hazirla
+        shell: bash
+        run: |
+          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\n\r ' | base64 -d > release.keystore
+            echo "KEYSTORE_FILE=$GITHUB_WORKSPACE/release.keystore" >> $GITHUB_ENV
+            echo "Sabit release keystore aktif edildi."
+          else
+            echo "UYARI: KEYSTORE_BASE64 bulunamadi, gecici imza kullanilacak."
+          fi
+
       - name: APK derle
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle assembleRelease --stacktrace
 
       - name: Hazir APK yukle
