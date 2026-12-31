@@ -11,13 +11,17 @@ jobs:
       - name: Depoyu al
         uses: actions/checkout@v4
 
-      - name: ZIP dosyasini ac
+      - name: Android proje ZIP dosyasini ac
         run: |
-          for f in *.zip; do
+          for f in *Android*.zip; do
             if [ -f "$f" ]; then
               unzip -o "$f" -x ".github/*"
             fi
           done
+          if [ ! -f "settings.gradle.kts" ]; then
+            echo "HATA: Depoda Android proje ZIP dosyasi (AcikModelDeposu-v2.0.1-Android.zip) bulunamadi!"
+            exit 1
+          fi
 
       - name: JDK 17 kur
         uses: actions/setup-java@v4
